@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="hy"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ջերմադինամիկա — ինտերակտիվ դաս</title>
+<meta name="claude:search" content="Interactive Armenian-language physics lesson on thermodynamics with five modules: gas relaxation in a piston cylinder, thermal equilibrium between two chambers, an internal energy calculator, work on a p–V graph, and a calorimeter. Sliders and buttons drive canvas simulations. Clean light PhET-style cards; also known as a thermodynamics simulation or physics teaching tool.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--bg:#f2f5fa;--sf:#fff;--ink:#18202f;--mut:#5d6b82;--bd:#e0e6ef;--ac:#2563eb;--tint:#eef3fd;--ok:#16a34a;--bad:#dc2626;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e131c;--sf:#171f2e;--ink:#e8edf6;--mut:#9aa8bf;--bd:#2a3550;--ac:#6ea0ff;--tint:#1b2840;--ok:#4ade80;--bad:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e131c;--sf:#171f2e;--ink:#e8edf6;--mut:#9aa8bf;--bd:#2a3550;--ac:#6ea0ff;--tint:#1b2840;--ok:#4ade80;--bad:#f87171;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 'Noto Sans Armenian',system-ui,'Segoe UI',Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sf)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--sf);border-bottom:1px solid var(--bd)}
+.hd{max-width:1180px;margin:auto;padding:10px 16px 0}
+.hd h1{font-size:19px;font-weight:700;margin:0}.hd small{font-weight:400;color:var(--mut);font-size:13px;margin-left:8px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+nav button{flex:none;border:1px solid var(--bd);background:var(--sf);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+nav button[aria-current=true]{background:var(--ac);border-color:var(--ac);color:var(--sf)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{max-width:1180px;margin:auto;padding:16px}
+main h2{font-size:20px;font-weight:700;margin:2px 0 14px}
+main h3{font-size:15px;font-weight:700;color:var(--ac);margin:14px 0 4px}
+main h3:first-child{margin-top:0}
+main p{margin:6px 0}main ol{list-style:decimal;padding-left:22px;margin:6px 0}main li{margin:3px 0}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(20,30,50,.05),0 10px 26px -14px rgba(20,30,50,.2)}
+.fx{background:var(--tint);border-left:3px solid var(--ac);border-radius:10px;padding:8px 14px;margin:8px 0;font:17px/1.7 'Cambria Math',Cambria,'Times New Roman','Noto Sans Armenian',serif;overflow-wrap:anywhere}
+.ov{text-decoration:overline}
+main canvas{width:100%;height:auto;display:block;border-radius:12px;background:var(--tint)}
+.btn{border:0;border-radius:999px;background:var(--ac);color:var(--sf);padding:9px 18px;font:inherit;font-weight:600;cursor:pointer;transition:opacity .2s}
+.btn:active{opacity:.8}.btn.s{background:var(--tint);color:var(--ac);border:1px solid var(--bd)}
+.sl{display:block;margin:10px 0 2px;font-weight:600}.sl input{display:block;width:100%;accent-color:var(--ac);margin-top:4px}
+.rd{background:var(--tint);border-radius:10px;padding:6px 12px;margin:10px 0 0;font-weight:600}
+main select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);color:var(--ink);font:inherit;margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><h1>Ջերմադինամիկա<small>Ֆիզիկայի ինտերակտիվ դաս</small></h1>
+<nav aria-label="Մոդուլներ"><button>§ 19 Մակրոհամակարգ</button><button>§ 20 Ջերմաստիճան</button><button>Ներքին էներգիա</button><button>Աշխատանք</button><button>Ջերմաքանակ</button></nav></div></header>
+<main>
+
+<section class="mod" hidden><h2>§ 19. Մակրոհամակարգի ջերմադինամիկական նկարագրությունը</h2>
+<div class="grid lg:grid-cols-2 gap-4">
+<div class="card"><h3>Մակրոպարամետրեր</h3>
+<p>Մեծ թվով մասնիկներից կազմված համակարգը (մակրոհամակարգ) նկարագրվում է չափելի մեծություններով՝ <b>ճնշում</b> <i>p</i>, <b>ծավալ</b> <i>V</i>, <b>ջերմաստիճան</b> <i>T</i>։</p>
+<div class="fx">p = nkT &nbsp;·&nbsp; pV = νRT</div>
+<h3>Ջերմադինամիկական հավասարակշռություն</h3>
+<p>Մոլեկուլների շարժումը երբեք չի դադարում, սակայն հավասարակշիռ վիճակում մակրոպարամետրերը՝ <i>p</i>, <i>V</i>, <i>T</i>, մնում են հաստատուն։</p>
+<h3>Ռելաքսացիա</h3>
+<p>Արտաքին ազդեցությունից (օրինակ՝ կտրուկ սեղմումից) հետո համակարգն ինքն է անցնում նոր հավասարակշիռ վիճակի։ Այդ անցման տևողությունը <b>ռելաքսացիայի ժամանակն</b> է։</p></div>
+<div class="card"><canvas id="c1"></canvas>
+<label class="sl">Ջերմաստիճան <i>T</i>՝ <b id="v1">300</b> Կ<input id="s1" type="range" min="200" max="600" value="300"></label>
+<div class="flex flex-wrap gap-2 mt-3"><button class="btn" id="b1">Կտրուկ սեղմել</button><button class="btn s" id="r1">Վերականգնել</button></div>
+<p class="rd" id="st1"></p></div></div></section>
+
+<section class="mod" hidden><h2>§ 20. Ջերմային հավասարակշռություն և Ջերմաստիճան</h2>
+<div class="grid lg:grid-cols-2 gap-4">
+<div class="card"><h3>Ջերմաստիճանը՝ կինետիկ էներգիայի չափ</h3>
+<p>Ջերմաստիճանն ուղիղ համեմատական է մոլեկուլների ջերմային շարժման միջին կինետիկ էներգիային։</p>
+<div class="fx"><span class="ov">E</span><sub>k</sub> = ³⁄₂ kT, &nbsp; k = 1,38·10<sup>−23</sup> Ջ/Կ</div>
+<h3>Ջերմափոխանակություն</h3>
+<p>Ջերմությունն ինքնուրույն փոխանցվում է տաք մարմնից դեպի սառը, մինչև ջերմաստիճանները հավասարվեն՝ <i>T</i>₁ = <i>T</i>₂։</p>
+<h3>Զրոյական սկզբունք</h3>
+<p>Եթե A և B մարմինները ջերմային հավասարակշռության մեջ են C մարմնի հետ, ապա նրանք հավասարակշռության մեջ են նաև միմյանց հետ։ Դրա վրա է հիմնված ջերմաչափը։</p></div>
+<div class="card"><canvas id="c2"></canvas>
+<div class="flex flex-wrap gap-2 mt-3"><button class="btn" id="b2"></button><button class="btn s" id="r2">Վերականգնել</button></div>
+<p class="rd" id="st2"></p></div>
+<div class="card lg:col-span-2"><h3>Նույն ջերմաստիճան, տարբեր ճնշում</h3>
+<p>Ջերմաստիճանների հավասարությունը չի նշանակում ճնշումների հավասարություն. ճնշումը կախված է նաև մոլեկուլների կոնցենտրացիայից՝ <i>p</i> = <i>nkT</i>։</p><div id="cmp"></div></div></div></section>
+
+<section class="mod" hidden><h2>Ներքին Էներգիա</h2>
+<div class="grid lg:grid-cols-2 gap-4">
+<div class="card"><h3>Լրիվ էներգիա</h3>
+<div class="fx">E<sub>լրիվ</sub> = U + E<sub>k</sub> + E<sub>p</sub></div>
+<p><i>E</i><sub>k</sub> և <i>E</i><sub>p</sub>՝ մարմնի՝ որպես ամբողջության, կինետիկ և պոտենցիալ էներգիաներն են։ <b>Ներքին էներգիա</b> <i>U</i>՝ մոլեկուլների քաոսային շարժման կինետիկ էներգիաների և փոխազդեցության պոտենցիալ էներգիայի գումարը։</p>
+<h3>Միատոմ իդեալական գազի <i>U</i>-ի արտածումը</h3>
+<ol><li>Իդեալական գազում փոխազդեցությունն անտեսվում է, ուստի <i>U</i> = <i>N</i>·<span class="ov">E</span><sub>k</sub>։</li>
+<li>Մեկ մոլեկուլի միջին կինետիկ էներգիան՝ <span class="ov">E</span><sub>k</sub> = ³⁄₂<i>kT</i>։</li>
+<li><i>U</i> = <i>N</i>·³⁄₂<i>kT</i>։</li>
+<li><i>N</i> = <i>νN</i><sub>A</sub> և <i>kN</i><sub>A</sub> = <i>R</i>, ուստի <i>U</i> = ³⁄₂<i>νRT</i>։</li>
+<li><i>ν</i> = <i>m</i>/<i>M</i>, ուստի <i>U</i> = ³⁄₂·(<i>m</i>/<i>M</i>)·<i>RT</i>։</li></ol>
+<div class="fx">U = N·³⁄₂kT = ³⁄₂(m/M)RT = ³⁄₂νRT</div>
+<p>Իդեալական գազի <i>U</i>-ն կախված է միայն <i>T</i>-ից, ոչ թե <i>p</i>-ից կամ <i>V</i>-ից։</p>
+<h3>Միատոմ և երկատոմ մոլեկուլներ</h3>
+<p>Միատոմ մոլեկուլը միայն առաջընթաց շարժում է կատարում (3 աստիճան)։ Երկատոմն ունի նաև պտույտ (2 աստիճան) և տատանում, ուստի սենյակային <i>T</i>-ի դեպքում <i>U</i> = ⁵⁄₂<i>νRT</i>։</p>
+<h3>U-ն փոխելու եղանակները</h3>
+<p><b>Աշխատանք</b> (<i>A</i>) և <b>ջերմափոխանակություն</b> (<i>Q</i>)։</p></div>
+<div class="card"><canvas id="c3"></canvas>
+<h3 class="!mt-4">Հաշվիչ</h3>
+<select id="gs" aria-label="Գազ"><option value="4">Հելիում (He), M = 4 գ/մոլ</option><option value="20">Նեոն (Ne), M = 20 գ/մոլ</option><option value="40">Արգոն (Ar), M = 40 գ/մոլ</option></select>
+<label class="sl">Զանգված <i>m</i>՝ <b id="v3m">100</b> գ<input id="s3m" type="range" min="10" max="500" step="10" value="100"></label>
+<label class="sl">Ջերմաստիճան <i>T</i>՝ <b id="v3t">300</b> Կ<input id="s3t" type="range" min="100" max="1000" step="10" value="300"></label>
+<div id="o3"></div></div></div></section>
+
+<section class="mod" hidden><h2>Աշխատանքը ջերմադինամիկայում</h2>
+<div class="grid lg:grid-cols-2 gap-4">
+<div class="card"><h3>Իզոբար պրոցեսի աշխատանքի արտածումը</h3>
+<p>Գազը մխոցի վրա գործում է <i>F</i> = <i>pS</i> ուժով։ Մխոցը Δ<i>h</i>-ով տեղափոխվելիս՝</p>
+<div class="fx">A = FΔh = pSΔh = pΔV = p(V₂ − V₁)</div>
+<p>որտեղ <i>S</i>Δ<i>h</i> = Δ<i>V</i>՝ ծավալի փոփոխությունն է։ Գրաֆիկում <i>A</i>-ն հավասար է (<i>p</i>, <i>V</i>) դիագրամի տակի մակերեսին։</p>
+<h3>Նշանի կանոն</h3>
+<p>Ընդարձակում (<i>V</i>₂ &gt; <i>V</i>₁)՝ <i>A</i> &gt; 0, գազն աշխատանք է կատարում։ Սեղմում (<i>V</i>₂ &lt; <i>V</i>₁)՝ <i>A</i> &lt; 0, աշխատանք են կատարում գազի վրա։</p>
+<h3>Աշխատանքը՝ պրոցեսի ֆունկցիա</h3>
+<p>Նույն սկզբնական (1) և վերջնական (2) վիճակների միջև աշխատանքը կախված է ճանապարհից՝ <i>A</i><sub>1b2</sub> &gt; <i>A</i><sub>1a2</sub>։ Տես «Համեմատել ճանապարհները» ռեժիմը։</p></div>
+<div class="card"><canvas id="c4"></canvas>
+<label class="sl">Ճնշում <i>p</i>՝ <b id="v4p">150</b> կՊա<input id="s4p" type="range" min="50" max="300" step="10" value="150"></label>
+<label class="sl">Վերջնական ծավալ <i>V</i>₂՝ <b id="v4v">4</b> լ (<i>V</i>₁ = 2 լ)<input id="s4v" type="range" min="0.5" max="6" step="0.1" value="4"></label>
+<button class="btn s mt-3" id="b4">Համեմատել ճանապարհները</button><div id="o4"></div></div></div></section>
+
+<section class="mod" hidden><h2>Ջերմաքանակ և Ջերմային հաշվեկշիռ</h2>
+<div class="grid lg:grid-cols-2 gap-4">
+<div class="card"><h3>Ջերմաքանակի բանաձևեր</h3>
+<div class="fx">Q = cm(t₂ − t₁) = C(t₂ − t₁)</div>
+<p><i>c</i>՝ տեսակարար ջերմունակություն [Ջ/(կգ·°C)], <i>C</i> = <i>cm</i>՝ մարմնի ջերմունակություն, <i>C</i><sub>μ</sub> = <i>cM</i>՝ մոլային ջերմունակություն [Ջ/(մոլ·°C)]։</p>
+<div class="fx">Q = ±λm — հալում / բյուրեղացում<br>Q = ±Lm — գոլորշիացում / խտացում<br>Q = qm — վառելիքի այրում</div>
+<p><i>λ</i>՝ հալման, <i>L</i>՝ գոլորշիացման, <i>q</i>՝ այրման տեսակարար ջերմություն։ Կլանված ջերմաքանակը դրական է, անջատվածը՝ բացասական։</p>
+<h3>Ջերմային հաշվեկշիռ</h3>
+<p>Ջերմամեկուսացված համակարգում՝</p>
+<div class="fx">Q₁ + Q₂ + … + Qₙ = 0</div></div>
+<div class="card"><canvas id="c5"></canvas>
+<label class="sl">Ջրի զանգված <i>m</i>₁՝ <b id="v5a">500</b> գ<input id="s5a" type="range" min="100" max="1000" step="50" value="500"></label>
+<label class="sl">Ջրի ջերմաստիճան <i>t</i>₁՝ <b id="v5b">20</b> °C<input id="s5b" type="range" min="5" max="40" value="20"></label>
+<select id="mt" aria-label="Տաք մարմին"><option value="920">Ալյումին, c = 920</option><option value="380">Պղինձ, c = 380</option><option value="460">Երկաթ, c = 460</option><option value="4200">Տաք ջուր, c = 4200</option></select>
+<label class="sl">Տաք մարմնի զանգված <i>m</i>₂՝ <b id="v5c">300</b> գ<input id="s5c" type="range" min="50" max="500" step="10" value="300"></label>
+<label class="sl">Տաք մարմնի ջերմաստիճան <i>t</i>₂՝ <b id="v5d">100</b> °C<input id="s5d" type="range" min="50" max="100" value="100"></label>
+<div class="flex flex-wrap gap-2 mt-3"><button class="btn" id="b5">Սկսել ջերմափոխանակումը</button><button class="btn s" id="r5">Վերականգնել</button></div>
+<p class="rd" id="st5"></p><div id="o5"></div></div></div></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),D=Math.min(devicePixelRatio||1,2),C={},R=Math.random,FF="'Noto Sans Armenian',system-ui,sans-serif";
+const f=(v,d=1)=>v.toFixed(d).replace('.',',').replace('-','−'),g=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009').replace('-','−');
+const st=(i,h)=>{const e=$(i);if(e._h!==h){e._h=h;e.innerHTML=h}};
+const mk=(id,w,h)=>{const c=$(id);c.width=w*D;c.height=h*D;const x=c.getContext('2d');x.setTransform(D,0,0,D,0,0);x.lineJoin=x.lineCap='round';return x};
+const th=()=>{const s=getComputedStyle(document.documentElement);['ink','mut','bd','sf','ac','tint'].forEach(k=>C[k]=s.getPropertyValue('--'+k).trim())};
+const hc=(T,a=200,b=500,al=1)=>`hsl(${220-220*Math.min(1,Math.max(0,(T-a)/(b-a)))} 85% 52% / ${al})`;
+const tx=(q,s,X,Y,z=12,c=C.ink,al='left',w=600)=>{q.font=`${w} ${z}px ${FF}`;q.fillStyle=c;q.textAlign=al;q.fillText(s,X,Y)};
+const ar=(q,x1,y1,x2,y2,c,w=2)=>{const a=Math.atan2(y2-y1,x2-x1);q.strokeStyle=q.fillStyle=c;q.lineWidth=w;q.beginPath();q.moveTo(x1,y1);q.lineTo(x2,y2);q.stroke();q.beginPath();q.moveTo(x2,y2);q.lineTo(x2-9*Math.cos(a-.4),y2-9*Math.sin(a-.4));q.lineTo(x2-9*Math.cos(a+.4),y2-9*Math.sin(a+.4));q.closePath();q.fill()};
+const ln=(q,p,c,w=2,d=[])=>{q.beginPath();p.forEach((t,i)=>i?q.lineTo(t[0],t[1]):q.moveTo(t[0],t[1]));q.strokeStyle=c;q.lineWidth=w;q.setLineDash(d);q.stroke();q.setLineDash([])};
+const rr=(q,X,Y,W,H,r,fl,sk,lw=1)=>{q.beginPath();q.roundRect(X,Y,W,H,r);if(fl){q.fillStyle=fl;q.fill()}if(sk){q.strokeStyle=sk;q.lineWidth=lw;q.stroke()}};
+const dot=(q,X,Y,r,c)=>{q.beginPath();q.arc(X,Y,r,0,7);q.fillStyle=c;q.fill()};
+const P=(x0,x1,y0,y1)=>{const a=R()*6.283;return{x:x0+R()*(x1-x0),y:y0+R()*(y1-y0),u:Math.cos(a),v:Math.sin(a)}};
+const mv=(p,s,x0,x1,y0,y1)=>{p.x+=p.u*s;p.y+=p.v*s;if(p.x<x0){p.x=x0;p.u=Math.abs(p.u)}if(p.x>x1){p.x=x1;p.u=-Math.abs(p.u)}if(p.y<y0){p.y=y0;p.v=Math.abs(p.v)}if(p.y>y1){p.y=y1;p.v=-Math.abs(p.v)}};
+let fr=0,cur=0;
+
+/* 1 — relaxation */
+const q1=mk('c1',520,340),N1=36,H0=250;let pt=60,tg=60,ps=[],pe=100,rlx=0,t0=0,tau=0;
+const ini1=()=>{ps=Array.from({length:N1},()=>P(67,233,67,303));pt=tg=60;pe=100;rlx=0;tau=0};
+function d1(){const T=+$('s1').value,s=2.4*Math.sqrt(T/300),q=q1,L=60,Rg=240,B=310,dl=50;
+ pt=pt<tg?Math.min(tg,pt+14):Math.max(tg,pt-3);
+ let top=0,sw=0;const mid=(pt+B)/2;
+ ps.forEach(p=>{mv(p,s,L+7,Rg-7,pt+7,B-7);if(p.y<mid)top++;if(p.y<pt+dl)sw+=p.v*p.v*s*s});
+ pe+=(200*H0/(N1*5.76)*sw/dl-pe)*.08;
+ const cr=top/N1>.7;if(rlx&&pt===tg&&!cr){rlx=0;tau=(fr-t0)/60}
+ q.clearRect(0,0,520,340);
+ q.fillStyle=hc(T,200,600,.14);q.fillRect(L,pt,Rg-L,B-pt);
+ ln(q,[[L-2,24],[L-2,B+2],[Rg+2,B+2],[Rg+2,24]],C.ink,4);
+ rr(q,L,pt-12,Rg-L,12,3,C.mut,C.ink,1.5);ln(q,[[150,pt-12],[150,12]],C.ink,4);rr(q,122,4,56,10,5,C.ink);
+ ps.forEach(p=>dot(q,p.x,p.y,4.2,hc(T,200,600)));
+ ln(q,[[Rg+2,120],[290,120]],C.mut,3);ln(q,[[Rg+2,240],[290,240]],C.mut,3);
+ rr(q,290,80,200,80,12,C.sf,C.bd,2);tx(q,'Մանոմետր p',304,104,12,C.mut);tx(q,g(pe)+' կՊա',304,142,28,C.ink,'left',700);
+ rr(q,290,200,200,80,12,C.sf,C.bd,2);tx(q,'Ջերմաչափ T',304,224,12,C.mut);tx(q,T+' Կ',304,262,28,C.ink,'left',700);
+ const h=56*(T-200)/400;rr(q,462,212,10,56,5,C.tint,C.bd);q.fillStyle=hc(T,200,600);q.fillRect(464,268-h,6,h);
+ st('st1',cr?`<span style="color:var(--bad)">●</span> Անհավասարակշիռ վիճակ՝ ընթանում է ռելաքսացիա`:`<span style="color:var(--ok)">●</span> Հավասարակշռություն՝ <i>p</i>, <i>V</i>, <i>T</i> հաստատուն են`+(tau?` · ռելաքսացիայի ժամանակը ≈ ${f(tau)} վրկ`:''))}
+
+/* 2 — thermal equilibrium */
+const q2=mk('c2',520,340);let A2,B2,T1,T2,on,hs;
+const ini2=()=>{A2=Array.from({length:22},()=>P(34,246,46,166));B2=Array.from({length:22},()=>P(274,486,46,166));T1=450;T2=250;on=0;hs=[];$('b2').textContent='Միացնել ջերմային կոնտակտը'};
+function d2(){const q=q2;if(on){const d=.002*(T1-T2);T1-=d;T2+=d}
+ const s1=2.2*Math.sqrt(T1/300),s2=2.2*Math.sqrt(T2/300);
+ A2.forEach(p=>mv(p,s1,34,246,46,166));B2.forEach(p=>mv(p,s2,274,486,46,166));
+ if(fr%2==0){hs.push([T1,T2]);if(hs.length>225)hs.shift()}
+ q.clearRect(0,0,520,340);
+ rr(q,12,24,496,164,14,null,C.mut,5);rr(q,22,34,230,144,6,hc(T1,200,500,.16));rr(q,268,34,230,144,6,hc(T2,200,500,.16));
+ q.fillStyle=on?'#f59e0b':C.ink;q.fillRect(252,30,16,152);
+ tx(q,`T₁ = ${g(T1)} Կ`,137,16,14,C.ink,'center',700);tx(q,`T₂ = ${g(T2)} Կ`,383,16,14,C.ink,'center',700);
+ tx(q,on?'Ջերմահաղորդ միջնորմ':'Մեկուսիչ միջնորմ',260,203,11,C.mut,'center');
+ A2.forEach(p=>dot(q,p.x,p.y,4,hc(T1)));B2.forEach(p=>dot(q,p.x,p.y,4,hc(T2)));
+ if(on&&Math.abs(T1-T2)>2){const dr=Math.sign(T1-T2),w=Math.min(4,1+Math.abs(T1-T2)/60);for(let i=0;i<3;i++)ar(q,260-dr*22,66+i*46,260+dr*22,66+i*46,'#f59e0b',w);tx(q,'Q',260,52,14,'#f59e0b','center',700)}
+ const gx=50,Y=t=>325-(t-200)/300*115;
+ [200,350,500].forEach(t=>{ln(q,[[gx,Y(t)],[gx+450,Y(t)]],C.bd,1);tx(q,t,gx-6,Y(t)+4,10,C.mut,'right',400)});
+ ln(q,[[gx,206],[gx,325],[gx+455,325]],C.mut,1.5);tx(q,'T, Կ',gx+4,218,11,C.mut);tx(q,'ժամանակ',gx+450,338,11,C.mut,'right');
+ [[0,'#ef4444'],[1,'#3b82f6']].forEach(([k,c])=>ln(q,hs.map((h,i)=>[gx+i*2,Y(h[k])]),c,2.5));
+ st('st2',Math.abs(T1-T2)<1.5?`<span style="color:var(--ok)">●</span> <i>T</i>₁ = <i>T</i>₂ = ${g((T1+T2)/2)} Կ՝ ջերմային հավասարակշռություն`:on?'Ընթանում է ջերմափոխանակություն՝ <i>Q</i> տաքից դեպի սառը':'Կոնտակտ չկա՝ ջերմաստիճանները չեն փոխվում')}
+
+/* 3 — internal energy */
+const q3=mk('c3',520,180);
+function d3(){const q=q3,t=fr;q.clearRect(0,0,520,180);
+ rr(q,8,8,246,120,14,C.sf,C.bd,1.5);rr(q,266,8,246,120,14,C.sf,C.bd,1.5);
+ const mx=131+85*Math.sin(t*.03),my=66+24*Math.sin(t*.047);dot(q,mx,my,13,C.ac);
+ ar(q,mx,my,mx+25.5*Math.cos(t*.03),my+11.7*Math.cos(t*.047),'#f59e0b',2.5);
+ const cx=389+75*Math.sin(t*.025),cy=66+22*Math.sin(t*.04),a=t*.07,Lb=22+7*Math.sin(t*.3),dx=Lb*Math.cos(a),dy=Lb*Math.sin(a);
+ q.beginPath();q.arc(cx,cy,Lb+14,a+.5,a+2.3);q.strokeStyle=C.mut;q.lineWidth=1.5;q.setLineDash([4,4]);q.stroke();q.setLineDash([]);
+ ln(q,[[cx-dx,cy-dy],[cx+dx,cy+dy]],C.ink,3);dot(q,cx-dx,cy-dy,9,C.ac);dot(q,cx+dx,cy+dy,9,'#f59e0b');
+ tx(q,'Միատոմ մոլեկուլ',131,150,13,C.ink,'center');tx(q,'առաջընթաց՝ 3 աստիճան',131,168,11,C.mut,'center',400);
+ tx(q,'Երկատոմ մոլեկուլ',389,150,13,C.ink,'center');tx(q,'առաջընթաց + պտույտ + տատանում',389,168,11,C.mut,'center',400)}
+function c3(){const M=+$('gs').value,m=+$('s3m').value,T=+$('s3t').value,n=m/M,U=1.5*n*8.31*T;$('v3m').textContent=m;$('v3t').textContent=T;
+ $('o3').innerHTML=`<div class="fx">ν = m/M = ${m} / ${M} = <b>${f(n,2)}</b> մոլ<br>U = ³⁄₂·ν·R·T = ³⁄₂·${f(n,2)}·8,31·${T} = <b>${g(U)} Ջ</b> ≈ ${f(U/1000)} կՋ</div>`}
+
+/* 4 — work */
+const q4=mk('c4',600,310),DS=Array.from({length:28},()=>[R(),R()]);let Vc=2,cmp=0;
+function d4(){const q=q4,p=+$('s4p').value,V2=+$('s4v').value,V1=2,B=280,k=34,x0=40,x1=170;Vc+=(V2-Vc)*.06;
+ $('v4p').textContent=p;$('v4v').textContent=V2;
+ const yp=B-k*Vc,y1=B-k*V1,A=p*(Vc-V1),X=v=>290+v*38,Y=v=>270-v*.74;
+ q.clearRect(0,0,600,310);
+ q.fillStyle=hc(250+p,200,500,.2);q.fillRect(x0,yp,x1-x0,B-yp);
+ DS.forEach((d,i)=>dot(q,x0+10+d[0]*(x1-x0-20)+4*Math.sin(fr*.1+i*2),yp+10+d[1]*Math.max(4,B-yp-20)+4*Math.cos(fr*.12+i*3),3.5,C.ac));
+ ln(q,[[x0-2,24],[x0-2,B+2],[x1+2,B+2],[x1+2,24]],C.ink,4);
+ rr(q,x0,yp-12,x1-x0,12,3,C.mut,C.ink,1.5);ln(q,[[105,yp-12],[105,12]],C.ink,4);
+ ar(q,x1+22,yp+24,x1+22,yp-8,'#f59e0b',3);tx(q,'F = pS',x1+30,yp+14,12,'#f59e0b');
+ ln(q,[[x0-14,y1],[x1,y1]],C.mut,1,[4,4]);tx(q,'V₁',x0-16,y1+4,11,C.mut,'right');
+ if(Math.abs(yp-y1)>8){ar(q,x0-8,y1,x0-8,yp,C.ac,2);tx(q,'Δh',x0-12,(y1+yp)/2+4,11,C.ac,'right')}
+ [100,200,300].forEach(v=>{ln(q,[[290,Y(v)],[560,Y(v)]],C.bd,1);tx(q,v,284,Y(v)+4,10,C.mut,'right',400)});
+ for(let v=1;v<=7;v++)tx(q,v,X(v),286,10,C.mut,'center',400);
+ ln(q,[[290,270],[570,270]],C.mut,1.5);ln(q,[[290,270],[290,20]],C.mut,1.5);tx(q,'V, լ',568,302,11,C.mut,'right');tx(q,'p, կՊա',296,16,11,C.mut);
+ if(!cmp){q.fillStyle=A>=0?'rgba(34,197,94,.3)':'rgba(239,68,68,.3)';q.fillRect(X(V1),Y(p),X(Vc)-X(V1),270-Y(p));
+  ln(q,[[X(V1),Y(p)],[X(Vc),Y(p)]],C.ac,3);dot(q,X(V1),Y(p),5,C.ac);dot(q,X(Vc),Y(p),5,'#f59e0b');
+  tx(q,'1',X(V1)-6,Y(p)-9,12,C.ink,'right');tx(q,'2',X(Vc)+6,Y(p)-9,12);
+  tx(q,`A = ${g(A)} Ջ`,(X(V1)+X(Vc))/2,(Y(p)+270)/2+4,13,C.ink,'center',700)}
+ else{const h=p/2;q.fillStyle='rgba(37,99,235,.18)';q.fillRect(X(V1),Y(p),X(V2)-X(V1),270-Y(p));q.fillStyle='rgba(245,158,11,.4)';q.fillRect(X(V1),Y(h),X(V2)-X(V1),270-Y(h));
+  ln(q,[[X(V1),Y(p)],[X(V2),Y(p)],[X(V2),Y(h)]],C.ac,3);ln(q,[[X(V1),Y(p)],[X(V1),Y(h)],[X(V2),Y(h)]],'#f59e0b',3,[7,5]);
+  dot(q,X(V1),Y(p),5,C.ink);dot(q,X(V2),Y(h),5,C.ink);tx(q,'1',X(V1)-6,Y(p)-9,12,C.ink,'right');tx(q,'2',X(V2)+6,Y(h)-9,12);
+  tx(q,'b',(X(V1)+X(V2))/2,Y(p)-6,12,C.ac,'center',700);tx(q,'a',(X(V1)+X(V2))/2,Y(h)+16,12,C.ink,'center',700)}
+ st('o4',cmp?`<div class="fx">A<sub>1b2</sub> = pΔV = ${g(p*(V2-V1))} Ջ<br>A<sub>1a2</sub> = ½pΔV = ${g(p/2*(V2-V1))} Ջ<br>A<sub>1b2</sub> ≠ A<sub>1a2</sub>՝ աշխատանքը կախված է ճանապարհից</div>`:`<div class="fx">A = p(V₂ − V₁) = ${p}·(${f(Vc)} − 2,0) = <b>${g(A)} Ջ</b></div><p>${Math.abs(A)<1?'Ծավալը չի փոխվում՝ A = 0':A>0?'Ընդարձակում՝ A > 0, գազն աշխատանք է կատարում':'Սեղմում՝ A < 0, աշխատանք են կատարում գազի վրա'}</p>`)}
+
+/* 5 — calorimeter */
+const q5=mk('c5',520,300);let ph=0,ds=0,run=0;
+const cal=()=>{const m1=$('s5a').value/1e3,t1=+$('s5b').value,c2=+$('mt').value,m2=$('s5c').value/1e3,t2=+$('s5d').value,c1=4200;return{m1,t1,c2,m2,t2,c1,tf:(c1*m1*t1+c2*m2*t2)/(c1*m1+c2*m2)}};
+function u5(){const k=cal(),Q1=k.c1*k.m1*(k.tf-k.t1),Q2=k.c2*k.m2*(k.tf-k.t2);['a','b','c','d'].forEach(i=>$('v5'+i).textContent=$('s5'+i).value);ph=ds=run=0;
+ $('o5').innerHTML=`<div class="fx">c₁m₁(t − t₁) + c₂m₂(t − t₂) = 0<br>t = (c₁m₁t₁ + c₂m₂t₂) / (c₁m₁ + c₂m₂)<br>t = (${k.c1}·${f(k.m1,2)}·${k.t1} + ${k.c2}·${f(k.m2,2)}·${k.t2}) / (${k.c1}·${f(k.m1,2)} + ${k.c2}·${f(k.m2,2)}) = <b>${f(k.tf)} °C</b><br>Q₁ = ${g(Q1)} Ջ, Q₂ = ${g(Q2)} Ջ → Q₁ + Q₂ = 0</div>`}
+function d5(){const k=cal(),q=q5;if(run){if(ds<1)ds=Math.min(1,ds+.03);else{ph=Math.min(1,ph+.004);if(ph>=1)run=0}}
+ const e=(1-Math.exp(-5*ph))/(1-Math.exp(-5)),Tw=k.t1+(k.tf-k.t1)*e,Tb=k.t2+(k.tf-k.t2)*e,bx=188,by=28+162*ds*ds*(3-2*ds);
+ q.clearRect(0,0,520,300);
+ tx(q,'Ջերմամեկուսիչ կրկնակի պատ',220,58,11,C.mut,'center',400);
+ rr(q,96,66,248,206,16,'rgba(140,150,170,.22)',C.mut,3);rr(q,110,80,220,178,10,C.sf,C.mut,2);
+ q.fillStyle=hc(Tw,0,100,.5);q.fillRect(112,150,216,106);ln(q,[[112,150],[328,150]],hc(Tw,0,100),2);
+ tx(q,`ջուր՝ ${f(Tw)} °C`,220,246,12,C.ink,'center',700);
+ rr(q,bx,by,56,44,6,hc(Tb,0,100),C.ink,2);tx(q,'m₂',bx+28,by+27,13,'#fff','center',700);tx(q,`${f(Tb)} °C`,bx+28,by-6,12,C.ink,'center',700);
+ if(run&&ds>=1&&ph<1){ar(q,bx-2,by+22,bx-30,by+22,'#f59e0b',3);ar(q,bx+58,by+22,bx+86,by+22,'#f59e0b',3)}
+ for(let t=0;t<=100;t+=20){const y=260-t*2.1;ln(q,[[406,y],[412,y]],C.mut,1);tx(q,t,402,y+4,10,C.mut,'right',400)}
+ rr(q,414,40,14,220,7,C.sf,C.mut,2);dot(q,421,266,13,hc(Tw,0,100));q.fillStyle=hc(Tw,0,100);q.fillRect(418,260-Tw*2.1,6,Tw*2.1+4);
+ tx(q,`${f(Tw)} °C`,421,26,15,C.ink,'center',700);
+ st('st5',run?'Ընթանում է ջերմափոխանակություն…':ph>=1?`<span style="color:var(--ok)">●</span> Ջերմային հավասարակշռություն՝ <i>t</i> = ${f(k.tf)} °C`:'Սեղմեք «Սկսել ջերմափոխանակումը»')}
+
+/* compare diagram */
+const dots=(x,y,w,h,n,s)=>{let o='';for(let i=0;i<n;i++){s=(s*9301+49297)%233280;const a=s/233280;s=(s*9301+49297)%233280;o+=`<circle cx="${(x+8+a*(w-16)).toFixed(0)}" cy="${(y+8+s/233280*(h-16)).toFixed(0)}" r="3.5" style="fill:var(--ac)"/>`}return o};
+const bxs=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="currentColor" stroke-width="3"/>`;
+const tt=(x,s,b)=>`<text x="${x}" y="${b?172:150}" text-anchor="middle" font-size="${b?14:13}" font-weight="${b?700:500}" fill="currentColor">${s}</text>`;
+$('cmp').innerHTML=`<svg viewBox="0 0 520 185" style="width:100%;color:var(--ink)">${bxs(10,24,240,100)}<line x1="130" y1="24" x2="130" y2="124" stroke="currentColor" stroke-width="5"/>${dots(10,24,120,100,6,7)}${dots(130,24,120,100,20,3)}${bxs(270,24,240,100)}<rect x="386" y="24" width="8" height="100" style="fill:var(--mut)"/>${dots(270,24,116,100,14,5)}${dots(394,24,116,100,14,9)}${tt(130,'Կոշտ փակ անոթ')}${tt(130,'T₁ = T₂, p₁ ≠ p₂',1)}${tt(390,'Ազատ սահող մխոցով գլան')}${tt(390,'T₁ = T₂, p₁ = p₂',1)}</svg>`;
+
+/* wiring */
+const mods=[d1,d2,d3,d4,d5],tabs=[...document.querySelectorAll('nav button')],secs=[...document.querySelectorAll('.mod')];
+function go(i){if(!(i>=0&&i<=4))i=0;cur=i;secs.forEach((s,j)=>s.hidden=j!=i);tabs.forEach((b,j)=>b.setAttribute('aria-current',j==i));if(location.hash!='#sec-'+(i+1))location.hash='sec-'+(i+1)}
+tabs.forEach((b,i)=>b.onclick=()=>go(i));addEventListener('hashchange',()=>go(+location.hash.slice(5)-1));
+$('s1').oninput=e=>$('v1').textContent=e.target.value;
+$('b1').onclick=()=>{tg=Math.min(pt+120,200);rlx=1;t0=fr;tau=0};$('r1').onclick=()=>{tg=60;rlx=0;tau=0};
+$('b2').onclick=()=>{on=!on;$('b2').textContent=on?'Անջատել ջերմային կոնտակտը':'Միացնել ջերմային կոնտակտը'};$('r2').onclick=ini2;
+['gs','s3m','s3t'].forEach(i=>$(i).oninput=c3);
+$('b4').onclick=e=>{cmp=!cmp;e.target.style.background=cmp?'var(--ac)':'';e.target.style.color=cmp?'var(--sf)':''};
+['s5a','s5b','mt','s5c','s5d'].forEach(i=>$(i).oninput=u5);
+$('b5').onclick=()=>{ph=ds=0;run=1};$('r5').onclick=u5;
+ini1();ini2();c3();u5();go(+location.hash.slice(5)-1);
+(function loop(){fr++;th();mods[cur]();requestAnimationFrame(loop)})();
+</script></body></html>
